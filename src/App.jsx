@@ -1,4 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import AddTaskForm from "./components/AddTaskForm";
+import TaskList from "./components/TaskList";
+import Filter from "./components/Filter";
 
 const defaultTasks = [
   { id: 1, title: "Купить хлеб", done: false },
@@ -27,71 +30,6 @@ function useTasks() {
   }, [tasks]);
 
   return [tasks, setTasks];
-}
-
-function AddTaskForm({ onAdd }) {
-  const [value, setValue] = useState("");
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const text = value.trim();
-    if (!text) return;
-    onAdd(text);
-    setValue("");
-  };
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        placeholder="Новая задача"
-      />
-      <button type="submit">Добавить</button>
-    </form>
-  );
-}
-
-function Task({ task, onToggle, onDelete }) {
-  return (
-    <div className={"task" + (task.done ? " task--done" : "")}>
-      <input
-        type="checkbox"
-        checked={task.done}
-        onChange={() => onToggle(task.id)}
-        aria-label="Сделано"
-      />
-      <div className="task__title">{task.title}</div>
-      <button onClick={() => onDelete(task.id)}>Удалить</button>
-    </div>
-  );
-}
-
-function TaskList({ tasks, onToggle, onDelete }) {
-  if (!tasks.length) {
-    return <p>Нет задач для отображения.</p>;
-  }
-  return (
-    <div className="task-list">
-      {tasks.map((task) => (
-        <Task key={task.id} task={task} onToggle={onToggle} onDelete={onDelete} />
-      ))}
-    </div>
-  );
-}
-
-function Filter({ value, onChange }) {
-  return (
-    <div className="filter">
-      <span>Показать:</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="all">Все</option>
-        <option value="active">Невыполненные</option>
-        <option value="done">Выполненные</option>
-      </select>
-    </div>
-  );
 }
 
 export default function App() {
@@ -124,7 +62,6 @@ export default function App() {
     <div className="app">
       <header>
         <h1>Список задач</h1>
-        <p>Простой React без сборки.</p>
       </header>
 
       <div className="card">
@@ -138,4 +75,3 @@ export default function App() {
     </div>
   );
 }
-
